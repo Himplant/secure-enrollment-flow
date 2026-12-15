@@ -102,3 +102,7 @@ verify_jwt = false
 [functions.provider-config-status]
 verify_jwt = false
 
+
+# BI export: authenticates in code with a dedicated bearer secret (not a user JWT).
+[functions.securepay-bi-export]
+verify_jwt = false
