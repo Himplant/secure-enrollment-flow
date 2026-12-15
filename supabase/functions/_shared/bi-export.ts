@@ -12,6 +12,11 @@ export const MIN_TOKEN_LENGTH = 32;
 export const MAX_ENROLLMENTS = 50_000;
 export const MAX_EVENTS = 500_000;
 export const MAX_PAYLOAD_BYTES = 32 * 1024 * 1024;
+/**
+ * How long to wait for the database response. This aborts the request only: it
+ * does not cancel the query in PostgreSQL (the function's statement_timeout is
+ * meant to) and does not bound the synchronous projection/serialization after.
+ */
 export const SNAPSHOT_TIMEOUT_MS = 20_000;
 
 export const ENROLLMENT_FIELDS = [

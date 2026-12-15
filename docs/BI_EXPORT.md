@@ -4,8 +4,10 @@ Read-only, metadata-only feed from SecurePay to the Himplant BI project
 (`e0746886-e82e-47c3-a61e-dff67c7e068d`), which loads it into private BigQuery.
 It changes no source records and touches no enrollment, payment or consent flow.
 
-**Status: code only. Not deployed, database function not installed, secret not set.**
-Root reviews code, commit SHA and tests first.
+**Status (2026-12-15):** the database function is installed and the
+`securepay-bi-export` function is deployed. `HBI_SECUREPAY_EXPORT_TOKEN` is not
+set, so the endpoint answers 503 to every caller until it is. A successful (200)
+response has not been observed yet.
 
 ## Endpoint
 
@@ -50,12 +52,18 @@ The token is never echoed or logged. Logs hold status, counts, bytes and duratio
 
 ## Limits
 
-| Limit | Value | Where |
-| --- | --- | --- |
-| Database statement timeout | 15 s | function setting on `hbi_securepay_export_v1` |
-| End-to-end snapshot timeout | 20 s | edge function abort (the hard bound) |
-| Enrollments / events | 50,000 / 500,000 | edge function, fails with 507 |
-| Response size | 32 MB | edge function, fails with 507 |
+| Limit | Value | Where | What it actually bounds |
+| --- | --- | --- | --- |
+| Database statement timeout | 15 s | `SET statement_timeout` on `hbi_securepay_export_v1` | Intended to cancel the query inside PostgreSQL. Declared in the function definition; not proven by a test that forces a slow query. |
+| Snapshot request abort | 20 s | edge function, `AbortController` on the database request | Stops the edge function *waiting* for the database response and returns 504. It does not cancel the query in PostgreSQL and does not cover anything after the response arrives. |
+| Enrollments / events | 50,000 / 500,000 | edge function | Checked after the full result is in memory; fails with 507, never truncates. |
+| Response size | 32 MB | edge function | Checked after serialization; fails with 507, never truncates. |
+
+There is no single hard end-to-end time bound in this code. Allowlist projection
+and JSON serialization run synchronously after the database response and are not
+covered by either timeout; they are bounded only indirectly by the row and size
+limits and by the platform's own edge function execution limits. The caller
+should set its own request timeout.
 
 Reference at build time: 488 enrollments, 2,118 events, about 0.84 MB.
 
@@ -69,8 +77,9 @@ Reference at build time: 488 enrollments, 2,118 events, about 0.84 MB.
 
 ## Two-project setup (after root review)
 
-1. **SecurePay:** apply `supabase/migrations/20261215050000_hbi_securepay_export_v1.sql`
-   byte for byte, then deploy the `securepay-bi-export` function.
+1. **SecurePay:** done. Database function installed (tracked as
+   `drizzle/migrations/0001_hbi_securepay_export_v1.sql`, byte-identical to the
+   reviewed SQL) and `securepay-bi-export` deployed.
 2. **Token:** generate one value outside chat and the repo, e.g. `openssl rand -hex 32`.
 3. **SecurePay:** Project Settings -> Secrets -> add `HBI_SECUREPAY_EXPORT_TOKEN` with that value.
 4. **BI project:** store the same value as a server-side secret, plus the endpoint

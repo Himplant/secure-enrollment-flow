@@ -1864,6 +1864,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      hbi_securepay_export_v1: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       read_consultation_link_secret: {
         Args: { _consultation_id: string }
         Returns: {
