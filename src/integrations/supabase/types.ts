@@ -25,6 +25,7 @@ export type Database = {
           resource_summary: Json | null
           resource_type: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_email?: string | null
@@ -60,6 +61,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -92,16 +94,17 @@ export type Database = {
           description: string | null
           enabled: boolean
           key: string
-          scope: Json
+          scope: NonNullable<Json>
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
           enabled?: boolean
           key: string
-          scope?: Json
+          scope?: NonNullable<Json>
           updated_at?: string
           updated_by?: string | null
         }
@@ -110,7 +113,7 @@ export type Database = {
           description?: string | null
           enabled?: boolean
           key?: string
-          scope?: Json
+          scope?: NonNullable<Json>
           updated_at?: string
           updated_by?: string | null
         }
@@ -127,6 +130,7 @@ export type Database = {
           event_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           actor_email?: string | null
           actor_id?: string | null
@@ -179,6 +183,7 @@ export type Database = {
           template_version: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actor_email?: string | null
           actor_type?: string
@@ -245,6 +250,7 @@ export type Database = {
           updated_at: string
           zoho_record_id: string | null
         }
+        ComputedFields: never
         Insert: {
           country: Database["public"]["Enums"]["intl_country"]
           created_at?: string
@@ -290,6 +296,7 @@ export type Database = {
           status: Database["public"]["Enums"]["intl_payment_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_minor: number
           checkout_url?: string | null
@@ -355,6 +362,7 @@ export type Database = {
           terms_text: string
           terms_url: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_minor: number
           cancellation_policy?: string | null
@@ -435,6 +443,7 @@ export type Database = {
           task_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           completed_by?: string | null
@@ -532,6 +541,7 @@ export type Database = {
           zoho_module: string | null
           zoho_record_id: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_email?: string | null
           agent_zoho_id?: string | null
@@ -699,6 +709,7 @@ export type Database = {
           is_override: boolean
           surgeon_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           distributor_id: string
@@ -743,6 +754,7 @@ export type Database = {
           updated_at: string
           zoho_id: string | null
         }
+        ComputedFields: never
         Insert: {
           countries?: string[]
           created_at?: string
@@ -777,6 +789,7 @@ export type Database = {
           event_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           enrollment_id: string
@@ -844,6 +857,7 @@ export type Database = {
           zoho_module: string
           zoho_record_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           consent_pdf_path?: string | null
@@ -959,6 +973,7 @@ export type Database = {
           request_summary: Json | null
           response_status: number | null
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           attempt?: number
@@ -1006,6 +1021,7 @@ export type Database = {
           sla_first_contact_hours: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           allow_patient_provider_choice?: boolean
           allowed_providers?: Database["public"]["Enums"]["payment_provider"][]
@@ -1067,6 +1083,7 @@ export type Database = {
           updated_at: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           cancellation_policy?: string | null
           content_sha256: string
@@ -1129,6 +1146,7 @@ export type Database = {
           record_id: string
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fixture_set_id: string
@@ -1154,10 +1172,11 @@ export type Database = {
           last_error: string | null
           next_attempt_at: string
           operation: string
-          payload: Json
+          payload: NonNullable<Json>
           status: Database["public"]["Enums"]["intl_outbox_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           consultation_id?: string | null
@@ -1166,7 +1185,7 @@ export type Database = {
           last_error?: string | null
           next_attempt_at?: string
           operation: string
-          payload: Json
+          payload: NonNullable<Json>
           status?: Database["public"]["Enums"]["intl_outbox_status"]
           updated_at?: string
         }
@@ -1178,7 +1197,7 @@ export type Database = {
           last_error?: string | null
           next_attempt_at?: string
           operation?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           status?: Database["public"]["Enums"]["intl_outbox_status"]
           updated_at?: string
         }
@@ -1201,6 +1220,7 @@ export type Database = {
           used_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1230,6 +1250,7 @@ export type Database = {
           surgeon_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -1276,6 +1297,7 @@ export type Database = {
           updated_at: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1323,6 +1345,7 @@ export type Database = {
           surgeon_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           distributor_id?: string | null
@@ -1391,6 +1414,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -1437,6 +1461,7 @@ export type Database = {
           received_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           consultation_id?: string | null
@@ -1470,6 +1495,7 @@ export type Database = {
           processed_at: string | null
           stripe_event_id: string
         }
+        ComputedFields: never
         Insert: {
           processed_at?: string | null
           stripe_event_id: string
@@ -1482,14 +1508,14 @@ export type Database = {
       }
       provider_accounts: {
         Row: {
-          capabilities: Json
+          capabilities: NonNullable<Json>
           connected_at: string | null
           connected_by: string | null
           connection_error: string | null
           connection_method: Database["public"]["Enums"]["provider_connection_method"]
           country: Database["public"]["Enums"]["intl_country"]
           created_at: string
-          credential_masks: Json
+          credential_masks: NonNullable<Json>
           currency: string
           disconnected_at: string | null
           environment: string
@@ -1510,15 +1536,16 @@ export type Database = {
           updated_at: string
           webhook_status: string | null
         }
+        ComputedFields: never
         Insert: {
-          capabilities?: Json
+          capabilities?: NonNullable<Json>
           connected_at?: string | null
           connected_by?: string | null
           connection_error?: string | null
           connection_method?: Database["public"]["Enums"]["provider_connection_method"]
           country: Database["public"]["Enums"]["intl_country"]
           created_at?: string
-          credential_masks?: Json
+          credential_masks?: NonNullable<Json>
           currency: string
           disconnected_at?: string | null
           environment?: string
@@ -1540,14 +1567,14 @@ export type Database = {
           webhook_status?: string | null
         }
         Update: {
-          capabilities?: Json
+          capabilities?: NonNullable<Json>
           connected_at?: string | null
           connected_by?: string | null
           connection_error?: string | null
           connection_method?: Database["public"]["Enums"]["provider_connection_method"]
           country?: Database["public"]["Enums"]["intl_country"]
           created_at?: string
-          credential_masks?: Json
+          credential_masks?: NonNullable<Json>
           currency?: string
           disconnected_at?: string | null
           environment?: string
@@ -1588,11 +1615,11 @@ export type Database = {
       provider_platform_configs: {
         Row: {
           callback_url: string | null
-          capabilities: Json
+          capabilities: NonNullable<Json>
           country: Database["public"]["Enums"]["intl_country"] | null
           created_at: string
           created_by: string | null
-          credential_masks: Json
+          credential_masks: NonNullable<Json>
           environment: string
           id: string
           is_complete: boolean
@@ -1606,13 +1633,14 @@ export type Database = {
           updated_by: string | null
           webhook_url: string | null
         }
+        ComputedFields: never
         Insert: {
           callback_url?: string | null
-          capabilities?: Json
+          capabilities?: NonNullable<Json>
           country?: Database["public"]["Enums"]["intl_country"] | null
           created_at?: string
           created_by?: string | null
-          credential_masks?: Json
+          credential_masks?: NonNullable<Json>
           environment?: string
           id?: string
           is_complete?: boolean
@@ -1628,11 +1656,11 @@ export type Database = {
         }
         Update: {
           callback_url?: string | null
-          capabilities?: Json
+          capabilities?: NonNullable<Json>
           country?: Database["public"]["Enums"]["intl_country"] | null
           created_at?: string
           created_by?: string | null
-          credential_masks?: Json
+          credential_masks?: NonNullable<Json>
           environment?: string
           id?: string
           is_complete?: boolean
@@ -1673,6 +1701,7 @@ export type Database = {
           updated_at: string
           zoho_deal_id: string | null
         }
+        ComputedFields: never
         Insert: {
           consultant_email?: string | null
           created_at?: string
@@ -1759,6 +1788,7 @@ export type Database = {
           updated_at: string
           zoho_id: string
         }
+        ComputedFields: never
         Insert: {
           active_provider?:
             | Database["public"]["Enums"]["payment_provider"]
